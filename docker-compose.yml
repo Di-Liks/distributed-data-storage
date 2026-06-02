@@ -1,0 +1,33 @@
+services:
+  service1:
+    build: ./service1
+    container_name: leader-service1
+    ports:
+      - "8001:8080"
+    networks:
+      - leader-net
+    volumes:
+      - ./service1/service1.php:/app/service1.php:ro
+
+  service2:
+    build: ./service2
+    container_name: leader-service2
+    ports:
+      - "8002:8080"
+    networks:
+      - leader-net
+    volumes:
+      - ./service2/service2.php:/app/service2.php:ro
+
+  service3:
+    build: ./service3
+    container_name: leader-service3
+    ports:
+      - "8003:8080"
+    networks:
+      - leader-net
+    volumes:
+      - ./service3/service3.php:/app/service3.php:ro
+
+networks:
+  leader-net:
